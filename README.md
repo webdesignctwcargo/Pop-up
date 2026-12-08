@@ -91,6 +91,12 @@ git push -u origin main
 CI (`.github/workflows/ci.yml`) จะรัน lint, format, typecheck, test และ build ทุกครั้งที่ push / เปิด PR
 หากเผยแพร่ด้วย GitHub Pages ให้ตั้ง `VITE_BASE=/<repo>/` ตอน build
 
+### Deploy ด้วย GitHub Actions
+
+Workflow `.github/workflows/pages.yml` จะ build โปรเจกต์โดยตั้ง base path ตามชื่อ repository และเผยแพร่ `dist/` ไปยัง GitHub Pages เมื่อ push ไปยัง `main` หรือสั่งรัน workflow เองจากแท็บ Actions
+
+หากยังไม่ได้เปิดใช้ Pages ให้ไปที่ **Settings → Pages → Build and deployment** แล้วเลือก **Source: GitHub Actions** จากนั้นตรวจสถานะการ build/deploy ในแท็บ Actions
+
 ## ข้อจำกัดปัจจุบัน
 
 - ข้อมูลและสถิติอยู่ในหน่วยความจำ รีเฟรชแล้วกลับเป็นค่าเริ่มต้น
