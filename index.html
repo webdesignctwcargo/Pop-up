@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pop-up Manager – ตัวอย่าง CMS และหน้าเว็บ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<h1 data-i18n="app.heading">🪟 Pop-up Manager – ตัวอย่าง (Prototype)</h1>
+<div class="bar lang" id="language" role="group" data-i18n-aria-label="lang.label" aria-label="Language">
+<button class="btn on" id="lang-th" type="button" aria-pressed="true">TH</button>
+<button class="btn" id="lang-en" type="button" aria-pressed="false">EN</button>
+</div>
+<div class="tabs"><button class="btn on" data-t="cms" data-i18n="tab.cms">CMS จัดการ Pop-up</button><button class="btn" data-t="site" data-i18n="tab.site">หน้าเว็บไซต์ (ผู้เข้าชม)</button></div>
+</header>
+<main>
+<section id="cms">
+<div id="vlist">
+<div class="card">
+<h2><span data-i18n="list.heading">รายการ Pop-up</span> <button class="btn pri" id="new" data-i18n="action.create">+ สร้าง Pop-up</button></h2>
+<div class="bar flt">
+<div class="q"><label class="l" for="fq" data-i18n="filter.search">ค้นหาชื่อ Pop-up</label><input type="text" id="fq" data-i18n-placeholder="filter.searchPlaceholder" placeholder="พิมพ์ชื่อ Pop-up"></div>
+<div><label class="l" for="fs" data-i18n="filter.status">สถานะ</label><select id="fs"><option value="" data-i18n="filter.all">ทั้งหมด</option><option value="Active">Active</option><option value="Scheduled">Scheduled</option><option value="Expired">Expired</option><option value="Draft" data-i18n="status.draft">Draft/Inactive</option></select></div>
+<div><label class="l" for="fd1" data-i18n="filter.createdFrom">วันที่สร้าง ตั้งแต่</label><input type="date" id="fd1"></div>
+<div><label class="l" for="fd2" data-i18n="filter.createdTo">ถึง</label><input type="date" id="fd2"></div>
+<button class="btn" id="fclr" data-i18n="filter.clear">ล้างตัวกรอง</button>
+</div>
+<p class="note" id="fcnt" role="status"></p>
+<div class="scr"><table><thead><tr><th data-i18n="table.title">ชื่อ</th><th data-i18n="table.kind">ประเภท</th><th data-i18n="table.media">สื่อ</th><th data-i18n="table.created">วันที่สร้าง</th><th data-i18n="table.period">ช่วงเวลา</th><th data-i18n="table.priority">ลำดับ</th><th data-i18n="table.status">สถานะ</th><th data-i18n="table.stats">Imp/Click/ปิด</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="bar pgr"><span class="note" id="pginfo" role="status"></span><span class="bar" style="margin:0"><label class="l" for="ps" style="margin:0" data-i18n="pagination.size">แถวต่อหน้า</label><select id="ps"><option value="5" selected>5</option><option value="10">10</option><option value="20">20</option></select><nav class="bar" id="pgn" data-i18n-aria-label="pagination.label" aria-label="การแบ่งหน้า"></nav></span></div>
+<p class="note" data-i18n="list.ruleNote">สถานะคำนวณจากเวลาและค่า &quot;เผยแพร่&quot; ในหน้าแก้ไข (BRL-001, BRL-002) ลบรายการที่ Active ไม่ได้ (BRL-011) ตัวเลขสถิติเก็บในหน่วยความจำของหน้านี้เท่านั้น</p>
+<div class="msg" id="lmsg" role="status"></div>
+</div>
+</div>
+<div id="vedit" hidden>
+<div class="bar"><button class="btn" id="back" data-i18n="action.back">← ย้อนกลับไปหน้ารายการ</button></div>
+<div class="grid">
+<div class="card">
+<h2 id="ft">สร้าง Pop-up ใหม่</h2>
+<div class="f">
+<div class="w"><label class="l" for="title" data-i18n="form.title">หัวข้อ (Title) *</label><input type="text" id="title" maxlength="100" data-i18n-placeholder="form.titlePlaceholder" placeholder="เช่น โปรโมชั่นสิ้นปี ลดสูงสุด 50%"></div>
+<div><label class="l" for="kind" data-i18n="form.kind">ประเภทเนื้อหา</label><select id="kind"><option value="promo" data-i18n="kind.promo">โปรโมชั่น</option><option value="news" data-i18n="kind.news">ข่าว</option><option value="alert" data-i18n="kind.alert">แจ้งเตือน</option></select></div>
+<div><label class="l" for="mt" data-i18n="form.media">ประเภทสื่อ</label><select id="mt"><option value="image" data-i18n="media.image">รูปภาพ</option><option value="gif" data-i18n="media.gif">GIF</option><option value="video" data-i18n="media.video">วิดีโอ</option></select></div>
+<div class="w"><label class="l" for="file" data-i18n="form.upload">อัปโหลดสื่อ แนะนำ 1080×1080 px อัตราส่วน 1:1 (เว้นว่างเพื่อใช้ตัวอย่าง)</label><input type="file" id="file" accept="image/*,video/mp4,video/webm"></div>
+<div class="w"><label class="l" for="bg" data-i18n="form.background">พื้นหลัง Pop-up</label><select id="bg"><option value="solid" data-i18n="background.solid">มีพื้นหลัง</option><option value="transparent" data-i18n="background.transparent">โปร่งใส (ไม่มีพื้นหลัง)</option></select><p class="note" data-i18n="form.backgroundNote">พื้นหลังโปร่งใสจะแสดงพื้นที่โปร่งใสของรูปภาพ PNG ตามเดิม</p></div>
+<div class="w"><label class="l" for="alt" data-i18n="form.alt">Alt Text / คำอธิบายสื่อ *</label><input type="text" id="alt" maxlength="150" data-i18n-placeholder="form.altPlaceholder" placeholder="อธิบายภาพสั้นๆ เช่น แบนเนอร์โปรโมชั่นสิ้นปี"></div>
+<div class="w"><label class="l" for="lt" data-i18n="form.clickAction">เมื่อคลิกที่ภาพ Pop-up</label><select id="lt"><option value="none" data-i18n="form.noNavigation">ไม่นำทาง</option><option value="internal" data-i18n="form.internalLink">นำทางไปยังหน้าภายในเว็บไซต์ (Internal page)</option><option value="external" data-i18n="form.externalLink">เปิดลิงก์ภายนอก (URL)</option></select></div>
+<div class="w" id="ltint" hidden><label class="l" for="ipage" data-i18n="form.destination">เลือกหน้าปลายทาง *</label><select id="ipage"></select><p class="note" data-i18n="form.internalNote">นำทางไปยังหน้าที่เลือกในแท็บเดิม</p></div>
+<div class="w" id="ltext" hidden><label class="l" for="url" data-i18n="form.externalUrl">ลิงก์ภายนอก (ขึ้นต้นด้วย https://) *</label><input type="text" id="url" data-i18n-placeholder="form.externalPlaceholder" placeholder="เช่น https://example.com/promo"><p class="note" data-i18n="form.externalNote">เปิดในแท็บใหม่</p></div>
+<div><label class="l" for="start" data-i18n="form.start">วัน-เวลาเริ่ม *</label><input type="datetime-local" id="start"></div>
+<div><label class="l" for="end" data-i18n="form.end">วัน-เวลาสิ้นสุด</label><input type="datetime-local" id="end"></div>
+<div><label class="l" for="prio" data-i18n="form.priority">ลำดับ (น้อยมาก่อน)</label><input type="number" id="prio" min="1" value="1"></div>
+<div><label class="l" for="delay" data-i18n="form.delay">Delay (วินาที 0–30)</label><input type="number" id="delay" min="0" max="30" value="1"></div>
+<div class="w"><label class="l" for="freq" data-i18n="form.frequency">ความถี่การแสดง</label><select id="freq"><option value="always" data-i18n="frequency.always">ทุกครั้งที่เข้าหน้าหลัก</option><option value="once" data-i18n="frequency.once">ครั้งเดียวต่อ Session/วัน</option></select></div>
+<div class="w"><span class="l" data-i18n="form.devices">อุปกรณ์เป้าหมาย</span><div class="chk" id="devs"><label><input type="checkbox" value="desktop" checked><span data-i18n="device.desktop">Desktop</span></label><label><input type="checkbox" value="tablet" checked><span data-i18n="device.tablet">Tablet</span></label><label><input type="checkbox" value="mobile" checked><span data-i18n="device.mobile">Mobile</span></label></div></div>
+<div class="w chk"><label><input type="checkbox" id="nm" checked><span data-i18n="form.noToday">มีตัวเลือก &quot;ไม่ต้องแสดงอีกวันนี้&quot;</span></label><label><input type="checkbox" id="oc" checked><span data-i18n="form.overlayClose">คลิก Overlay เพื่อปิดได้</span></label><label><input type="checkbox" id="pub" checked><span data-i18n="form.publish">เผยแพร่</span></label></div>
+</div>
+<div class="bar" style="margin-top:12px"><button class="btn pri" id="save" data-i18n="action.save">บันทึก</button><button class="btn" id="reset" data-i18n="action.reset">ล้างฟอร์ม</button></div>
+<div class="msg" id="msg" role="status"></div>
+</div>
+<div class="card">
+<h2 data-i18n="preview.heading">Preview</h2>
+<div class="bar" id="pdev"><button class="btn on" data-d="desktop">Desktop</button><button class="btn" data-d="tablet">Tablet</button><button class="btn" data-d="mobile">Mobile</button></div>
+<div class="fr" id="pfr" data-dev="desktop"></div>
+<p class="note" data-i18n="preview.note">Preview ตามข้อมูลในฟอร์ม (ยังไม่บันทึก) และไม่นับสถิติ (FR-106)</p>
+</div>
+</div>
+<div class="card" id="hcard" hidden>
+<h2><span data-i18n="history.heading">ประวัติการแก้ไข</span> <span class="note" id="hcnt"></span></h2>
+<div class="scr"><table id="htbl"><thead><tr><th data-i18n="history.date">วัน-เวลา</th><th data-i18n="history.editor">ผู้แก้ไข</th><th data-i18n="history.action">การกระทำ</th><th data-i18n="history.changes">รายละเอียดการเปลี่ยนแปลง (เดิม → ใหม่)</th></tr></thead><tbody id="hbody"></tbody></table></div>
+<p class="note" data-i18n="history.note">บันทึกประวัติเฉพาะเมื่อกดบันทึก แสดงล่าสุดก่อน ดูอย่างเดียว แก้ไขไม่ได้</p>
+</div>
+</div>
+</section>
+
+<section id="site" hidden>
+<div class="card">
+<h2 data-i18n="site.heading">จำลองหน้าหลักของผู้เข้าชม</h2>
+<div class="bar" id="sdev"><button class="btn on" data-d="desktop">Desktop</button><button class="btn" data-d="tablet">Tablet</button><button class="btn" data-d="mobile">Mobile</button><button class="btn pri" id="rerun" data-i18n="site.reload">โหลดหน้าหลักใหม่</button><button class="btn" id="clr" data-i18n="site.clearSeen">ล้างความจำผู้ชม (วันถัดไป)</button></div>
+<div class="fr" id="sfr" data-dev="desktop"></div>
+<p class="note" data-i18n="site.note">Pop-up ที่แสดงพร้อมกัน (Active, ตรงอุปกรณ์, ผ่านเงื่อนไขความถี่, สูงสุด 3 รายการ) รวมเป็นชุดเดียว เลื่อนดูด้วยลูกศร, จุดด้านล่าง, ปัดซ้าย-ขวาบนมือถือ หรือปุ่มลูกศรบนคีย์บอร์ด รายการ &quot;แจ้งเตือน&quot; อยู่หน้าแรกเสมอ ปิดด้วย X, คลิก Overlay หรือ ESC</p>
+</div>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+<div class="dov" id="dlgdel" hidden><div class="dbx" role="alertdialog" aria-modal="true" aria-labelledby="deltt" aria-describedby="deltx"><h3 id="deltt" data-i18n="dialog.deleteHeading">ยืนยันการลบ Pop-up</h3><p id="deltx"></p><div class="bar"><button class="btn pri" id="delno" data-i18n="action.cancel">ยกเลิก</button><button class="btn dg" id="delyes" data-i18n="action.delete">ลบ Pop-up</button></div></div></div>
+<div class="dov" id="dlg" hidden><div class="dbx" role="alertdialog" aria-modal="true" aria-labelledby="dtt" aria-describedby="dtx"><h3 id="dtt" data-i18n="dialog.unsavedHeading">มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก</h3><p id="dtx" data-i18n="dialog.unsavedNote">หากออกจากหน้านี้โดยไม่บันทึก ข้อมูลที่แก้ไขจะหายไป</p><div class="bar"><button class="btn pri" id="dstay" data-i18n="dialog.stay">กลับไปแก้ไขต่อ</button><button class="btn" id="dsave" data-i18n="dialog.saveExit">บันทึกแล้วออก</button><button class="btn dg" id="dleave" data-i18n="dialog.leave">ออกโดยไม่บันทึก</button></div></div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
