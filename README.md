@@ -96,6 +96,7 @@ CI (`.github/workflows/ci.yml`) จะรัน lint, format, typecheck, test �
 Workflow `.github/workflows/pages.yml` จะ build โปรเจกต์โดยตั้ง base path ตามชื่อ repository และเผยแพร่ `dist/` ไปยัง GitHub Pages เมื่อ push ไปยัง `main` หรือสั่งรัน workflow เองจากแท็บ Actions
 
 หากยังไม่ได้เปิดใช้ Pages ให้ไปที่ **Settings → Pages → Build and deployment** แล้วเลือก **Source: GitHub Actions** จากนั้นตรวจสถานะการ build/deploy ในแท็บ Actions
+เมื่อ deploy สำเร็จ เว็บไซต์ของ repository นี้จะอยู่ที่ <https://webdesignctwcargo.github.io/Pop-up/>.
 
 ## ข้อจำกัดปัจจุบัน
 
